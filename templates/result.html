@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Resultado</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .imagen-container {
+            margin: 25px auto;
+            max-width: 700px;
+        }
+
+        .imagen-container img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            display: block;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #222;
+            font-size: 30px;
+            margin-top: 25px;
+        }
+
+        .confianza {
+            font-size: 20px;
+            color: #555;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .boton:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Resultado de la clasificación</h1>
+
+    <div class="imagen-container">
+        <img
+            src="{{ url_for('static', filename='uploads/' + image_filename) }}"
+            alt="Imagen clasificada"
+        >
+    </div>
+
+    <h2>
+        {{ result.class }}
+    </h2>
+
+    <p class="confianza">
+        Confianza:
+        {{ "%.2f"|format(result.confidence * 100) }}%
+    </p>
+
+    <a class="boton" href="/">
+        Clasificar otra imagen
+    </a>
+
+</body>
+
+</html>

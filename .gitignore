@@ -1,0 +1,8 @@
+dataset/
+__pycache__/
+*.pyc
+.venv*/
+env/
+*.h5
+.venv_keras/
+model/
