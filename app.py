@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 from tensorflow.keras.models import load_model
 from werkzeug.utils import secure_filename
+from huggingface_hub import hf_hub_download
 import os
 
 from utils.prediction import predict_image
@@ -12,8 +13,11 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-MODEL_PATH = "model/model_callback.keras"
-model = load_model(MODEL_PATH, compile=False)
+ruta_modelo = hf_hub_download(
+    repo_id="Mike963955/Tom_Jerry_Classifier",  
+    filename="model_callback.keras"            
+)
+model = load_model(ruta_modelo, compile=False)
 
 
 @app.route("/")

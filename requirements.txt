@@ -3,3 +3,4 @@ keras==3.13.2
 Flask
 numpy
 Pillow
+huggingface_hub
